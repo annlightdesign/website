@@ -30,5 +30,7 @@ export default async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|favicon.ico).*)']
+  matcher: [
+    '/((?!api|_next|_vercel|sitemap\\.xml|robots\\.txt|favicon\\.ico|icon\\.png|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|xml|txt)$).*)'
+  ]
 };
