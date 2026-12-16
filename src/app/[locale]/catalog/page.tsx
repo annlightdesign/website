@@ -5,6 +5,7 @@ import { Assistant } from 'next/font/google';
 import { translateCategory } from '@/lib/dictionaries';
 import CinematicCategory from '@/components/CinematicCategory';
 import { generateSlug } from '@/lib/slugs';
+import { getPageAlternates } from '@/lib/seo';
 
 
 const assistantFont = Assistant({ subsets: ['hebrew', 'latin'] });
@@ -15,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title,
     description: 'Explore the Ann Light architectural lighting collection.',
+    alternates: getPageAlternates(locale, '/catalog'),
   };
 }
 

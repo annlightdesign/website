@@ -7,13 +7,15 @@ import ScrollIndicator from '@/components/ScrollIndicator';
 import { Link } from '@/i18n/routing';
 import HomeHero from '@/components/HomeHero';
 import HomeSecond from '@/components/HomeSecond';
+import { SITE_URL, getPageAlternates } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-export async function generateMetadata(): Promise<import('next').Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<import('next').Metadata> {
+  const { locale } = await params;
   let defaultOgImage = '/favicon.ico';
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://annlight.co.il';
+  const baseUrl = SITE_URL;
   
   try {
     const setting = await prisma.siteSetting.findUnique({ where: { key: 'homepage_wallpaper' }});
@@ -30,13 +32,14 @@ export async function generateMetadata(): Promise<import('next').Metadata> {
   } catch(e) {}
 
   return {
+    alternates: getPageAlternates(locale),
     openGraph: {
       title: 'Ann Light',
       description: 'Much more than lighting. Architectural lighting and design studio.',
-      url: baseUrl,
+      url: `${baseUrl}/${locale}`,
       siteName: 'Ann Light',
       images: [ { url: defaultOgImage, width: 1200, height: 630, alt: 'Ann Light' } ],
-      locale: 'he_IL',
+      locale: locale === 'he' ? 'he_IL' : 'en_US',
       type: 'website',
     },
     twitter: {

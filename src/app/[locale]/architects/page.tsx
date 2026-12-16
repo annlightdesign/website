@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { prisma } from '@/lib/prisma';
 import ArchitectsClientForm from './ArchitectsClientForm';
+import { getPageAlternates } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -8,6 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title,
     description: 'Services and inquiries for architects and designers at Ann Light.',
+    alternates: getPageAlternates(locale, '/architects'),
   };
 }
 

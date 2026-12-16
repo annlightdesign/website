@@ -1,10 +1,15 @@
 import { getTranslations } from 'next-intl/server';
 import { Shield } from 'lucide-react';
+import { getPageAlternates } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Privacy Policy',
-  description: 'Ann Light Design Privacy Policy and data collection guidelines.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return {
+    title: 'Privacy Policy',
+    description: 'Ann Light Design Privacy Policy and data collection guidelines.',
+    alternates: getPageAlternates(locale, '/privacy'),
+  };
+}
 
 export default async function PrivacyPolicyPage() {
   const t = await getTranslations('common'); // Assuming 'common' namespace for basic translations if any

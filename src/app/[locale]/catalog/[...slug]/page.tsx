@@ -8,6 +8,7 @@ import { translateCategory, translateSpecKey, translateSpecValue } from '@/lib/d
 import ProductGallery from '@/components/ProductGallery';
 import CollectionGallery from '@/components/CollectionGallery';
 import { generateSlug, decodeSlug } from '@/lib/slugs';
+import { getPageAlternates } from '@/lib/seo';
 
 const assistantFont = Assistant({ subsets: ['hebrew', 'latin'] });
 
@@ -15,9 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const decodedSlug = slug.map(s => decodeSlug(s));
   const titleStr = decodedSlug[decodedSlug.length - 1];
+  const canonicalPath = `/catalog/${decodedSlug.map(s => generateSlug(s)).join('/')}`;
   return {
     title: titleStr,
     description: `Explore ${titleStr} from Ann Light.`,
+    alternates: getPageAlternates(locale, canonicalPath),
   };
 }
 

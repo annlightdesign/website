@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { MapPin, Phone, Clock } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import SchemaOrg from '@/components/SchemaOrg';
+import { SITE_URL, getPageAlternates } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -12,6 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title,
     description: 'Contact Ann Light for architectural lighting and design.',
+    alternates: getPageAlternates(locale, '/contact'),
   };
 }
 
@@ -24,7 +26,7 @@ export default async function ContactPage() {
     if (setting?.value) wallpaperUrl = setting.value;
   } catch (e) { }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://annlight.co.il';
+  const baseUrl = SITE_URL;
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',

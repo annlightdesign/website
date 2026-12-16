@@ -11,9 +11,10 @@ import ToasterWrapper from '@/components/ToasterWrapper';
 import FooterWrapper from '@/components/FooterWrapper';
 import SchemaOrg from '@/components/SchemaOrg';
 import VisitorTracker from '@/components/VisitorTracker';
+import { SITE_URL } from '@/lib/seo';
 import '../globals.css';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://annlight.co.il';
+const baseUrl = SITE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -44,9 +45,6 @@ export const metadata: Metadata = {
     description: 'Much more than lighting. Architectural lighting and design studio.',
     images: ['/icon.png'],
   },
-  alternates: {
-    canonical: baseUrl,
-  }
 };
 
 export default async function LocaleLayout(

@@ -3,7 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import ProjectClientView from '@/components/ProjectClientView';
 import SchemaOrg from '@/components/SchemaOrg';
-import { decodeSlug } from '@/lib/slugs';
+import { decodeSlug, generateSlug } from '@/lib/slugs';
+import { SITE_URL, getPageAlternates } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string, locale: string }> }) {
   const { slug, locale } = await params;
@@ -23,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (project.location) description += ` located in ${project.location}.`;
   if (project.architect) description += ` Architect: ${project.architect}.`;
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://annlight.co.il';
+  const baseUrl = SITE_URL;
+  const canonicalSlug = generateSlug(project.title);
   
   let ogImage = mainImage;
   if (ogImage.includes('cloudinary.com') && ogImage.includes('/upload/')) {
@@ -35,10 +37,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title,
     description,
+    alternates: getPageAlternates(locale, `/projects/${canonicalSlug}`),
     openGraph: {
       title: `${title} | Ann Light`,
       description,
-      url: `${baseUrl}/${locale}/projects/${slug}`,
+      url: `${baseUrl}/${locale}/projects/${canonicalSlug}`,
       type: 'article',
       images: [
         {
@@ -83,7 +86,7 @@ export default async function SingleProjectPage({ params }: { params: Promise<{ 
   const images = (project.images as string[]) || [];
   const mainImage = images.length > 0 ? images[0] : '/favicon.ico';
   const title = locale === 'he' && project.titleHe ? project.titleHe : project.title;
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://annlight.co.il';
+  const baseUrl = SITE_URL;
 
   let schemaImage = mainImage;
   if (schemaImage.includes('cloudinary.com') && schemaImage.includes('/upload/')) {

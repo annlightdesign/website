@@ -6,6 +6,7 @@ import { Assistant } from 'next/font/google';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { translateCategory, translateSpecKey, translateSpecValue } from '@/lib/dictionaries';
 import ProductGallery from '@/components/ProductGallery';
+import { getPageAlternates } from '@/lib/seo';
 
 const assistantFont = Assistant({ subsets: ['hebrew', 'latin'] });
 
@@ -19,7 +20,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   console.log("generateMetadata product found:", product?.id);
   
   if (!product) return { title: 'Not Found' };
-  return { title: locale === 'he' && product.titleHe ? `\u2068${product.titleHe}\u2069` : product.title };
+  return {
+    title: locale === 'he' && product.titleHe ? `\u2068${product.titleHe}\u2069` : product.title,
+    alternates: getPageAlternates(locale, `/catalog/product/${id}`),
+  };
 }
 
 export default async function ProductPage(props: { params: Promise<{ id: string, locale: string }> }) {

@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import Image from 'next/image';
 import AnimatedInView from '@/components/AnimatedInView';
 import { generateSlug } from '@/lib/slugs';
+import { getPageAlternates } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -11,6 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title,
     description: 'Explore our portfolio of architectural lighting design projects.',
+    alternates: getPageAlternates(locale, '/projects'),
   };
 }
 

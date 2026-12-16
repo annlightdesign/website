@@ -1,4 +1,5 @@
 import { Assistant } from 'next/font/google';
+import { getPageAlternates } from '@/lib/seo';
 
 const assistantFont = Assistant({ subsets: ['hebrew', 'latin'] });
 
@@ -8,6 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title,
     description: 'Explore the Ann Light architectural lighting brands.',
+    alternates: getPageAlternates(locale, '/brands'),
   };
 }
 
