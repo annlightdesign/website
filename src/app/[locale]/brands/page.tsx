@@ -5,10 +5,17 @@ const assistantFont = Assistant({ subsets: ['hebrew', 'latin'] });
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const title = locale === 'he' ? 'מותגים' : 'Brands';
+  const title =
+    locale === 'he'
+      ? 'מותגי תאורה אדריכלית מובילים'
+      : 'Curated Architectural Lighting Brands';
+  const description =
+    locale === 'he'
+      ? 'גלו את מותגי התאורה האדריכלית והמעוצבת הנבחרים של Ann Light — איכות אירופאית, חומרי גלם טבעיים ועיצוב מינימליסטי לפרויקטים יוקרתיים.'
+      : 'Explore the curated international architectural and decorative lighting brands selected by Ann Light for residential, hospitality, and commercial design projects.';
   return {
     title,
-    description: 'Explore the Ann Light architectural lighting brands.',
+    description,
     alternates: getPageAlternates(locale, '/brands'),
   };
 }

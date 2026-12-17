@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       : 'Ann Light | Architectural Lighting & Design Studio';
   const pageDescription =
     locale === 'he'
-      ? 'הרבה יותר מתאורה. סטודיו לתאורה אדריכלית, גופי תאורה מעוצבים ופתרונות תאורה לאדריכלים ומעצבים.'
-      : 'Much more than lighting. Architectural lighting and design studio.';
+      ? 'Ann Light — סטודיו לתאורה אדריכלית ועיצוב תאורה בישראל. גופי תאורה מעוצבים, מערכות מגנט, פרופילי תאורה וליווי מקצועי לאדריכלים ומעצבי פנים.'
+      : 'Ann Light is an architectural lighting and design studio in Israel offering curated decorative fixtures, magnetic tracks, LED profiles, and expert lighting consultation.';
 
   return {
     title: { absolute: pageTitle },

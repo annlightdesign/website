@@ -4,9 +4,17 @@ import { getPageAlternates } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const title =
+    locale === 'he'
+      ? 'מדיניות פרטיות ואבטחת מידע'
+      : 'Privacy Policy & Data Protection';
+  const description =
+    locale === 'he'
+      ? 'מדיניות הפרטיות של אתר Ann Light Design — פירוט על אופן שמירת הפרטים הנמסרים בטפסי יצירת הקשר, אנליטיקת שרת פנימית ושמירה על פרטיות הגולשים.'
+      : 'Read the Ann Light Design Privacy Policy covering voluntary contact and architect inquiry data, internal server analytics, and our strict no-third-party-tracking policy.';
   return {
-    title: 'Privacy Policy',
-    description: 'Ann Light Design Privacy Policy and data collection guidelines.',
+    title,
+    description,
     alternates: getPageAlternates(locale, '/privacy'),
   };
 }

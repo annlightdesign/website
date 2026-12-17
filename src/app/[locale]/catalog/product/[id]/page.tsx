@@ -20,8 +20,16 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   console.log("generateMetadata product found:", product?.id);
   
   if (!product) return { title: 'Not Found' };
+  const productTitle = locale === 'he' && product.titleHe ? `\u2068${product.titleHe}\u2069` : product.title;
+  const description =
+    product.description && product.description.trim().length >= 60
+      ? product.description.trim().slice(0, 155)
+      : locale === 'he'
+        ? `${productTitle} — גוף תאורה אדריכלי מבית Ann Light. צפו במפרט הטכני המלא, בתמונות ובפרטי הזמנה וייעוץ לפרויקטים.`
+        : `${productTitle} — Architectural lighting fixture by Ann Light Design. View full technical specifications, gallery photos, and request project consultation.`;
   return {
-    title: locale === 'he' && product.titleHe ? `\u2068${product.titleHe}\u2069` : product.title,
+    title: `${productTitle} — ${locale === 'he' ? 'תאורה אדריכלית' : 'Architectural Lighting'}`,
+    description,
     alternates: getPageAlternates(locale, `/catalog/product/${id}`),
   };
 }

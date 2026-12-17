@@ -9,10 +9,17 @@ export const revalidate = 0;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const title = locale === 'he' ? 'צור קשר' : 'Contact';
+  const title =
+    locale === 'he'
+      ? 'צור קשר — אולם התצוגה של Ann Light'
+      : 'Contact Us — Ann Light Showroom & Studio';
+  const description =
+    locale === 'he'
+      ? 'צרו קשר עם Ann Light לייעוץ תאורה אדריכלית, תיאום פגישה באולם התצוגה ברחוב אלקודס 44 בבאקה אל-גרבייה, טלפון, שעות פעילות וניווט ב-Waze.'
+      : 'Contact Ann Light Design for architectural lighting consultation. Visit our showroom at Alkuds 44, Baqa Al-Gharbiyya, or reach us by phone and email for inquiries.';
   return {
     title,
-    description: 'Contact Ann Light for architectural lighting and design.',
+    description,
     alternates: getPageAlternates(locale, '/contact'),
   };
 }

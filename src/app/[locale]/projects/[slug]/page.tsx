@@ -19,10 +19,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const images = (project.images as string[]) || [];
   const mainImage = images.length > 0 ? images[0] : '/favicon.ico';
   const title = locale === 'he' && project.titleHe ? project.titleHe : project.title;
-  let description = `${title} - Architectural Lighting Project by Ann Light`;
-  
-  if (project.location) description += ` located in ${project.location}.`;
-  if (project.architect) description += ` Architect: ${project.architect}.`;
+  const pageTitle =
+    locale === 'he'
+      ? `${title} — פרויקט תאורה אדריכלית`
+      : `${title} — Architectural Lighting Project`;
+  let description =
+    locale === 'he'
+      ? `${title} — פרויקט תאורה אדריכלית ועיצוב תאורה מבית Ann Light Design.`
+      : `${title} — Architectural lighting design project completed by Ann Light Design studio.`;
+
+  if (project.location) {
+    description += locale === 'he' ? ` מיקום: ${project.location}.` : ` Located in ${project.location}.`;
+  }
+  if (project.architect) {
+    description += locale === 'he' ? ` אדריכלות: ${project.architect}.` : ` Architect: ${project.architect}.`;
+  }
+  description +=
+    locale === 'he'
+      ? ' צפו בגלריית התמונות המלאה ובפרטי התכנון.'
+      : ' Explore the full project gallery and architectural lighting details.';
 
   const baseUrl = SITE_URL;
   const canonicalSlug = generateSlug(project.title);
@@ -35,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: getPageAlternates(locale, `/projects/${canonicalSlug}`),
     openGraph: {

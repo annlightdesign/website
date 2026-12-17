@@ -8,10 +8,17 @@ import { getPageAlternates } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const title = locale === 'he' ? 'פרויקטים' : 'Projects';
+  const title =
+    locale === 'he'
+      ? 'פרויקטים נבחרים בתאורה אדריכלית'
+      : 'Selected Architectural Lighting Projects';
+  const description =
+    locale === 'he'
+      ? 'צפו בתיק העבודות והפרויקטים הנבחרים של Ann Light — תכנון וביצוע תאורה אדריכלית לבתים פרטיים, חללים מסחריים ופרויקטי יוקרה בשיתוף אדריכלים מובילים.'
+      : 'Explore the Ann Light portfolio of completed architectural lighting projects across residential and commercial spaces, created in collaboration with leading architects.';
   return {
     title,
-    description: 'Explore our portfolio of architectural lighting design projects.',
+    description,
     alternates: getPageAlternates(locale, '/projects'),
   };
 }

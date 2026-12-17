@@ -5,10 +5,17 @@ import { getPageAlternates } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const title = locale === 'he' ? 'אדריכלים' : 'Architects';
+  const title =
+    locale === 'he'
+      ? 'שיתופי פעולה עם אדריכלים ומעצבים'
+      : 'Architects & Interior Designers Relations';
+  const description =
+    locale === 'he'
+      ? 'שיתופי פעולה מקצועיים עם אדריכלים ומעצבי פנים ב-Ann Light. ליווי מלא מתכנון תאורה אדריכלית ועד ביצוע, מפרטים טכניים ופתרונות בהתאמה אישית.'
+      : 'Collaborate with Ann Light on architectural lighting projects. From lighting concept and technical specifications to final execution for architects and interior designers.';
   return {
     title,
-    description: 'Services and inquiries for architects and designers at Ann Light.',
+    description,
     alternates: getPageAlternates(locale, '/architects'),
   };
 }

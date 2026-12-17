@@ -12,10 +12,17 @@ const assistantFont = Assistant({ subsets: ['hebrew', 'latin'] });
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const title = locale === 'he' ? 'קולקציה' : 'Collection';
+  const title =
+    locale === 'he'
+      ? 'קטלוג תאורה אדריכלית ומעוצבת'
+      : 'Architectural & Decorative Lighting Catalog';
+  const description =
+    locale === 'he'
+      ? 'עיינו בקטלוג המלא של Ann Light: גופי תאורה משיש ואבן טבעית, פסי מגנט, תאורה טכנית, פרופילי אלומיניום, תאורת חוץ, מנורות תלייה וקיר.'
+      : 'Browse the full Ann Light lighting catalog featuring marble fixtures, magnetic track systems, technical lighting, LED profiles, outdoor lighting, pendants, and wall lamps.';
   return {
     title,
-    description: 'Explore the Ann Light architectural lighting collection.',
+    description,
     alternates: getPageAlternates(locale, '/catalog'),
   };
 }

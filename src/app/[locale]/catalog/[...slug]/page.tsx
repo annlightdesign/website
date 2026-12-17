@@ -16,10 +16,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const decodedSlug = slug.map(s => decodeSlug(s));
   const titleStr = decodedSlug[decodedSlug.length - 1];
+  const parentStr = decodedSlug.length > 1 ? decodedSlug[0] : '';
   const canonicalPath = `/catalog/${decodedSlug.map(s => generateSlug(s)).join('/')}`;
+  const fullTitle =
+    locale === 'he'
+      ? parentStr
+        ? `${titleStr} — ${parentStr} | תאורה אדריכלית`
+        : `${titleStr} — קולקציית תאורה אדריכלית`
+      : parentStr
+        ? `${titleStr} — ${parentStr} | Architectural Lighting`
+        : `${titleStr} — Architectural Lighting Collection`;
+  const description =
+    locale === 'he'
+      ? `גלו את ${titleStr}${parentStr ? ` מקולקציית ${parentStr}` : ''} בסטודיו Ann Light. תאורה אדריכלית איכותית, מפרט טכני מלא וייעוץ מקצועי לאדריכלים ולפרויקטים בישראל.`
+      : `Discover ${titleStr}${parentStr ? ` in the ${parentStr} collection` : ''} at Ann Light. Architectural lighting fixture specifications, photos, and design consultation in Israel.`;
   return {
-    title: titleStr,
-    description: `Explore ${titleStr} from Ann Light.`,
+    title: fullTitle,
+    description,
     alternates: getPageAlternates(locale, canonicalPath),
   };
 }
