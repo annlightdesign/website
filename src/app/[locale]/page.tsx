@@ -31,11 +31,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     }
   } catch(e) {}
 
+  const pageTitle =
+    locale === 'he'
+      ? 'Ann Light | תאורה אדריכלית ועיצוב תאורה'
+      : 'Ann Light | Architectural Lighting & Design Studio';
+  const pageDescription =
+    locale === 'he'
+      ? 'הרבה יותר מתאורה. סטודיו לתאורה אדריכלית, גופי תאורה מעוצבים ופתרונות תאורה לאדריכלים ומעצבים.'
+      : 'Much more than lighting. Architectural lighting and design studio.';
+
   return {
+    title: { absolute: pageTitle },
+    description: pageDescription,
     alternates: getPageAlternates(locale),
     openGraph: {
-      title: 'Ann Light',
-      description: 'Much more than lighting. Architectural lighting and design studio.',
+      title: pageTitle,
+      description: pageDescription,
       url: `${baseUrl}/${locale}`,
       siteName: 'Ann Light',
       images: [ { url: defaultOgImage, width: 1200, height: 630, alt: 'Ann Light' } ],
@@ -44,8 +55,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Ann Light',
-      description: 'Much more than lighting. Architectural lighting and design studio.',
+      title: pageTitle,
+      description: pageDescription,
       images: [defaultOgImage],
     }
   };

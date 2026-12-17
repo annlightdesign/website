@@ -19,7 +19,7 @@ const baseUrl = SITE_URL;
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Ann Light',
+    default: 'Ann Light | Architectural Lighting & Design Studio',
     template: '%s | Ann Light'
   },
   description: 'Much more than lighting. Architectural lighting and design studio.',
