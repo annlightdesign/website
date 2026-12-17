@@ -14,7 +14,10 @@ export async function POST(req: Request) {
 
     const secret = new TextEncoder().encode(process.env.JWT_SECRET || 'v3ry_s3cur3_s3cr3t');
     try {
-      await jwtVerify(token, secret);
+      const { payload } = await jwtVerify(token, secret);
+      if (payload.mfaVerified !== true || !payload.sub) {
+        return NextResponse.json({ error: 'MFA verification required' }, { status: 401 });
+      }
     } catch (e) {
       return NextResponse.json({ error: 'Invalid token' }, { status: 401 });
     }

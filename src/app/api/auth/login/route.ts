@@ -62,9 +62,10 @@ export async function POST(req: NextRequest) {
         sub: user.id.toString(),
         role: user.role,
         permissions: user.permissions,
+        mfaVerified: true,
       })
         .setProtectedHeader({ alg: 'HS256' })
-        .setExpirationTime('24h')
+        .setExpirationTime('5m')
         .sign(SECRET);
 
       const response = NextResponse.json({ success: true });
@@ -72,7 +73,7 @@ export async function POST(req: NextRequest) {
         httpOnly: true,
         sameSite: 'lax',
         secure: process.env.NODE_ENV === 'production',
-        maxAge: 60 * 60 * 24,
+        maxAge: 60 * 5,
         path: '/',
       });
 

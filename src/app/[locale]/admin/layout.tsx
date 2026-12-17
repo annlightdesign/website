@@ -23,7 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       const secret = new TextEncoder().encode(process.env.JWT_SECRET || 'v3ry_s3cur3_s3cr3t');
       const { payload } = await jwtVerify(token, secret);
       
-      if (payload.sub) {
+      if (payload.mfaVerified === true && payload.sub) {
         const dbUser = await prisma.user.findUnique({ where: { id: parseInt(payload.sub as string) } });
         if (dbUser) {
           userRole = dbUser.role;

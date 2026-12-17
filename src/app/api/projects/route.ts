@@ -9,8 +9,8 @@ async function checkAuth(request: NextRequest) {
   const token = request.cookies.get('adminToken')?.value;
   if (!token) return false;
   try {
-    await jwtVerify(token, JWT_SECRET);
-    return true;
+    const { payload } = await jwtVerify(token, JWT_SECRET);
+    return payload.mfaVerified === true && Boolean(payload.sub);
   } catch (err) {
     return false;
   }

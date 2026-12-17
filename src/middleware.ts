@@ -20,9 +20,16 @@ export default async function middleware(req: NextRequest) {
     }
     try {
       const secret = new TextEncoder().encode(process.env.JWT_SECRET || 'v3ry_s3cur3_s3cr3t');
-      await jwtVerify(token, secret);
+      const { payload } = await jwtVerify(token, secret);
+      if (payload.mfaVerified !== true || !payload.sub) {
+        const res = NextResponse.redirect(new URL('/he/admin/login', req.url));
+        res.cookies.delete('adminToken');
+        return res;
+      }
     } catch (err) {
-      return NextResponse.redirect(new URL('/he/admin/login', req.url));
+      const res = NextResponse.redirect(new URL('/he/admin/login', req.url));
+      res.cookies.delete('adminToken');
+      return res;
     }
   }
 
