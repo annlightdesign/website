@@ -1,0 +1,65 @@
+# Ann Light
+
+> Much more than lighting. Ann Light (Ann Light Design) is an architectural lighting and design studio in Israel specializing in curated decorative fixtures, technical lighting, magnetic track systems, architectural profiles, and bespoke lighting consultation for architects, interior designers, and private clients.
+
+- **Website:** https://annlights.com
+- **Languages:** Hebrew (`/he`, default) and English (`/en`)
+- **Showroom Address:** Alkuds 44, Baqa Al-Gharbiyya, Israel
+- **Phone:** 050-602-2220 | 053-660-3033
+- **Email:** ann.light.design@gmail.com
+- **Working Hours:** All week 10:00–18:00 (Closed on Fridays); Customer Service 11:00–17:00
+
+## Main Pages
+
+- [Home (Hebrew)](https://annlights.com/he): Main landing page in Hebrew.
+- [Home (English)](https://annlights.com/en): Main landing page in English.
+- [Catalog (Hebrew)](https://annlights.com/he/catalog): Full architectural and decorative lighting catalog in Hebrew.
+- [Catalog (English)](https://annlights.com/en/catalog): Full architectural and decorative lighting catalog in English.
+- [Selected Projects (Hebrew)](https://annlights.com/he/projects): Curated portfolio of completed architectural lighting projects in Hebrew.
+- [Selected Projects (English)](https://annlights.com/en/projects): Curated portfolio of completed architectural lighting projects in English.
+- [Architects Relations (Hebrew)](https://annlights.com/he/architects): Dedicated collaboration portal and inquiry form for architects and interior designers (Hebrew).
+- [Architects Relations (English)](https://annlights.com/en/architects): Dedicated collaboration portal and inquiry form for architects and interior designers (English).
+- [Contact Us (Hebrew)](https://annlights.com/he/contact): Showroom location, Waze navigation, phone numbers, email, and working hours (Hebrew).
+- [Contact Us (English)](https://annlights.com/en/contact): Showroom location, Waze navigation, phone numbers, email, and working hours (English).
+
+## Catalog Collections
+
+- [Marble Collection](https://annlights.com/en/catalog/Marble-Collection): Natural marble, travertine, onyx, and alabaster ceiling lights, pendants, and decorative fixtures.
+- [Magnetic Lighting](https://annlights.com/en/catalog/Magnetic-Lighting): Modular architectural magnetic track systems ([ANN Micro](https://annlights.com/en/catalog/Magnetic-Lighting/ANN-Micro), [ANN Magnetic Track](https://annlights.com/en/catalog/Magnetic-Lighting/ANN-Magnetic-Track), [ANN Mini](https://annlights.com/en/catalog/Magnetic-Lighting/ANN-Mini)).
+- [Technical Lighting](https://annlights.com/en/catalog/Technical-Lighting): Precision architectural fixtures including [ANN Cylinders](https://annlights.com/en/catalog/Technical-Lighting/ANN-Cylinders) and [ANN Belt](https://annlights.com/en/catalog/Technical-Lighting/ANN-Belt).
+- [Outdoor Lighting](https://annlights.com/en/catalog/Outdoor-Lighting): Exterior architectural lighting including [ANN Bollards](https://annlights.com/en/catalog/Outdoor-Lighting/ANN-Bollards), [ANN Wall](https://annlights.com/en/catalog/Outdoor-Lighting/ANN-Wall), and [ANN Ceiling](https://annlights.com/en/catalog/Outdoor-Lighting/ANN-Ceiling).
+- [Lighting Profiles](https://annlights.com/en/catalog/Lighting-Profiles): Trimless recessed, surface, corner, and floor aluminum LED profiles.
+- [Recessed Ceiling](https://annlights.com/en/catalog/Recessed-Ceiling): Trimless and minimal recessed architectural ceiling spotlights and downlights.
+- [Recessed Wall Lights](https://annlights.com/en/catalog/Recessed-Wall-Lights): Architectural recessed wall washers and step/wall fixtures.
+- [Pendant Lights](https://annlights.com/en/catalog/Pendant-Lights): Statement and minimalist suspended architectural pendants.
+- [Ceiling Light](https://annlights.com/en/catalog/Ceiling-Light): Flush-mount and sculptural architectural ceiling fixtures.
+- [Wall Lamps](https://annlights.com/en/catalog/Wall-Lamps): Decorative and architectural wall sconces.
+- [Floor & Table Lamps](https://annlights.com/en/catalog/Floor-Table-Lamps): Natural stone, travertine, ceramic, and sculptural freestanding lamps.
+
+*(Every collection is also available in Hebrew by replacing `/en/` with `/he/`.)*
+
+## Selected Projects
+
+- [TH.M Project](https://annlights.com/en/projects/TH.M-Project)
+- [M.D Project](https://annlights.com/en/projects/M.D-Project)
+- [M.H Project](https://annlights.com/en/projects/M.H-Project)
+- [K.B Project](https://annlights.com/en/projects/K.B-Project)
+- [A.G Project](https://annlights.com/en/projects/A.G-Project)
+- [A.R Project](https://annlights.com/en/projects/A.R-Project)
+- [B.A Project](https://annlights.com/en/projects/B.A-Project)
+- [A.T Project](https://annlights.com/en/projects/A.T-Project)
+- [M.A Project](https://annlights.com/en/projects/M.A-Project)
+- [A.A Project](https://annlights.com/en/projects/A.A-Project)
+- [M.T Project](https://annlights.com/en/projects/M.T-Project)
+- [Z.M Project](https://annlights.com/en/projects/Z.M-Project)
+- [H.F Project](https://annlights.com/en/projects/H.F-Project)
+- [N.D Project](https://annlights.com/en/projects/N.D-Project)
+- [O.M Project](https://annlights.com/en/projects/O.M-Project)
+- [Y.Z Project](https://annlights.com/en/projects/Y.Z-Project)
+- [R.B Project](https://annlights.com/en/projects/R.B-Project)
+
+## Optional
+
+- [Sitemap (XML)](https://annlights.com/sitemap.xml): Complete list of all 398 localized pages, categories, products, and projects.
+- [Privacy Policy](https://annlights.com/en/privacy): Data collection and privacy guidelines.
+- [Brands](https://annlights.com/en/brands): Curated lighting brands (coming soon).
