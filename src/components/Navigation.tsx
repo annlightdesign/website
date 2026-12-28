@@ -3,7 +3,7 @@
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, usePathname, routing } from '@/i18n/routing';
 import { Menu, Search, ShoppingBag } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export default function Navigation() {
   const t = useTranslations('Navigation');
@@ -11,6 +11,7 @@ export default function Navigation() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const lastScrolledRef = useRef(false);
 
   useEffect(() => {
     const handleScroll = (e: Event) => {
@@ -19,24 +20,26 @@ export default function Navigation() {
 
       if (target === document) {
         scrollTop = window.scrollY;
-      } else if (target instanceof HTMLElement) {
+      } else if (target instanceof HTMLElement && target.tagName === 'MAIN') {
         scrollTop = target.scrollTop;
+      } else {
+        return;
       }
 
-      // We only want to trigger the navbar state if the whole page or main snapping container scrolls
-      if (target === document || (target instanceof HTMLElement && target.tagName === 'MAIN')) {
-        const scrolled = scrollTop > 50;
+      const scrolled = scrollTop > 50;
+      if (scrolled !== lastScrolledRef.current) {
+        lastScrolledRef.current = scrolled;
         setIsScrolled(scrolled);
         document.documentElement.setAttribute('data-nav-scrolled', String(scrolled));
       }
     };
 
-    // Use capture phase (true) to catch scroll events from overflow-scroll containers like the Homepage's <main>
-    window.addEventListener('scroll', handleScroll, true);
-    return () => window.removeEventListener('scroll', handleScroll, true);
+    // Passive + capture catches scroll from both document and homepage <main> with zero scroll jank
+    window.addEventListener('scroll', handleScroll, { capture: true, passive: true });
+    return () => window.removeEventListener('scroll', handleScroll, { capture: true });
   }, []);
 
-  const navLinkClass = "relative opacity-70 hover:opacity-100 tracking-widest hover:tracking-[0.15em] transition-all duration-500 after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[1px] after:bg-current after:scale-x-0 after:origin-right after:transition-transform after:duration-500 hover:after:scale-x-100 hover:after:origin-left";
+  const navLinkClass = "relative opacity-70 hover:opacity-100 tracking-widest hover:tracking-[0.15em] transition-[opacity,letter-spacing] duration-500 after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[1px] after:bg-current after:scale-x-0 after:origin-right after:transition-transform after:duration-500 hover:after:scale-x-100 hover:after:origin-left";
 
   const isExactProjectView = pathname.startsWith('/projects/') && pathname.length > '/projects/'.length;
   
@@ -53,8 +56,8 @@ export default function Navigation() {
         : 'bg-gradient-to-b from-[rgba(20,20,20,0.35)] to-[rgba(20,20,20,0.15)] backdrop-blur-[10px] border-transparent');
 
   return (
-    <header className={`fixed top-0 z-50 w-full transition-all duration-700 ${bgClasses}`}>
-      <div className={`w-full flex items-center justify-between px-4 lg:px-8 relative transition-all duration-700 ${heightClasses}`}>
+    <header className={`fixed top-0 z-50 w-full transition-[background-color,border-color,box-shadow] duration-500 ${bgClasses}`}>
+      <div className={`w-full flex items-center justify-between px-4 lg:px-8 relative transition-[height] duration-500 ${heightClasses}`}>
         <div className="flex items-center gap-6 flex-1">
           <button
             className="lg:hidden text-foreground hover:opacity-70 transition-opacity drop-shadow-md"

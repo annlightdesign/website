@@ -5,6 +5,7 @@ import Image from 'next/image';
 import AnimatedInView from '@/components/AnimatedInView';
 import { generateSlug } from '@/lib/slugs';
 import { getPageAlternates } from '@/lib/seo';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -90,8 +91,10 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
                 <AnimatedInView delay={0.1} yOffset={30} className="w-full h-full absolute inset-0">
                   {mainImg ? (
                     <img
-                      src={mainImg}
+                      src={optimizeCloudinaryUrl(mainImg, 1200)}
                       alt={project.title}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
                       className="w-full h-full object-cover absolute inset-0 transition-transform duration-[1.5s] ease-out group-hover:scale-105"
                     />
                   ) : (
@@ -101,7 +104,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
                   )}
                   {/* Gallery Hover Overlay */}
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-700 flex items-center justify-center">
-                    <span className="opacity-0 translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 ease-out text-white uppercase tracking-[0.2em] text-sm font-light flex items-center gap-3">
+                    <span className="opacity-0 translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 transition-[transform,opacity] duration-700 ease-out text-white uppercase tracking-[0.2em] text-sm font-light flex items-center gap-3">
                        <span className="group-hover:-translate-x-2 transition-transform duration-700 delay-100">&rarr;</span> {t('viewProject')}
                     </span>
                   </div>

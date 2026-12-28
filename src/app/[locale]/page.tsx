@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { getTranslations } from 'next-intl/server';
-import { Tinos, Playfair_Display, Assistant } from 'next/font/google';
+import { Assistant } from 'next/font/google';
 import Footer from '@/components/Footer';
 import AboutSection from '@/components/AboutSection';
 import ScrollIndicator from '@/components/ScrollIndicator';
@@ -8,6 +8,7 @@ import { Link } from '@/i18n/routing';
 import HomeHero from '@/components/HomeHero';
 import HomeSecond from '@/components/HomeSecond';
 import { SITE_URL, getPageAlternates } from '@/lib/seo';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -62,8 +63,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-const tinosFont = Tinos({ weight: ['400', '700'], subsets: ['hebrew', 'latin'] });
-const playfairFont = Playfair_Display({ weight: ['400', '700'], subsets: ['latin'] });
 const assistantFont = Assistant({ weight: ['200', '300', '400'], subsets: ['hebrew', 'latin'] });
 
 export default async function HomePage(props: { params: Promise<{ locale: string }> }) {
@@ -112,7 +111,7 @@ export default async function HomePage(props: { params: Promise<{ locale: string
   const dynamicFont = locale === 'he' ? { fontFamily: '"Oron Tavnit", "Oron", system-ui, sans-serif' } : undefined;
 
   return (
-    <main className="w-full h-[100svh] overflow-y-scroll overflow-x-hidden snap-y snap-mandatory no-scrollbar scroll-smooth" style={dynamicFont}>
+    <main className="w-full h-[100svh] overflow-y-scroll overflow-x-hidden snap-y snap-mandatory no-scrollbar" style={dynamicFont}>
       <HomeHero 
         title={finalTitle} 
         subtitle={finalSubtitle} 
@@ -140,16 +139,19 @@ export default async function HomePage(props: { params: Promise<{ locale: string
       />
 
       <section
-        className="w-full snap-start snap-always mt-auto relative z-20"
+        className="w-full snap-start snap-always mt-auto relative z-20 overflow-hidden"
       >
         {(wallpaperUrl3 || wallpaperUrl2 || wallpaperUrl) && (
-          <img src={wallpaperUrl3 || wallpaperUrl2 || wallpaperUrl} alt="Footer Wallpaper" className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0" />
+          <img
+            src={optimizeCloudinaryUrl(wallpaperUrl3 || wallpaperUrl2 || wallpaperUrl, 1200, 'e_blur:600')}
+            alt="Footer Wallpaper"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover scale-105 pointer-events-none z-0"
+          />
         )}
-        {/* Match the bg-black/40 of the previous section and smoothly fade it darker */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/70 z-0 pointer-events-none" />
-
-        {/* Fade in the backdrop blur smoothly at the top seam */}
-        <div className="absolute inset-0 bg-background/0 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,transparent,black_150px)] pointer-events-none z-0" />
+        {/* Smoothly darken from the previous section without expensive masked backdrop-blur */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/75 to-black/90 z-0 pointer-events-none" />
 
         <div className="relative z-10 w-full h-full">
           <Footer />

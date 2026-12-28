@@ -9,6 +9,7 @@ import ProductGallery from '@/components/ProductGallery';
 import CollectionGallery from '@/components/CollectionGallery';
 import { generateSlug, decodeSlug } from '@/lib/slugs';
 import { getPageAlternates } from '@/lib/seo';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 const assistantFont = Assistant({ subsets: ['hebrew', 'latin'] });
 
@@ -202,13 +203,15 @@ export default async function DynamicCatalogPage(props: { params: Promise<{ loca
                   key={product.id} 
                   href={`/catalog/${baseUrl}/${prodSlug}`} 
                   prefetch={false}
-                  className="group flex flex-col items-center active:scale-[0.97] active:opacity-80 transition-all duration-500 ease-out"
+                  className="group flex flex-col items-center active:scale-[0.97] active:opacity-80 transition-[transform,opacity] duration-500 ease-out"
                 >
                   <div className="w-full aspect-[4/5] relative flex items-center justify-center mb-10 overflow-hidden bg-neutral-100/5 dark:bg-neutral-900/50 rounded-sm">
                     {(product.images as string[])?.[0] ? (
                       <img
-                        src={(product.images as string[])[0]}
+                        src={optimizeCloudinaryUrl((product.images as string[])[0], 800)}
                         alt={locale === 'he' && product.titleHe ? product.titleHe : product.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-[1.5s] ease-[0.22,1,0.36,1] group-hover:scale-[1.04]"
                       />
                     ) : (

@@ -6,6 +6,7 @@ import { Link } from '@/i18n/routing';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { generateSlug } from '@/lib/slugs';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 export default function ProjectClientView({
   project,
@@ -101,11 +102,12 @@ export default function ProjectClientView({
             className="absolute inset-0 p-4 md:p-12 flex items-center justify-center pointer-events-none"
           >
             <img 
-              src={images[activeIndex]} 
+              src={optimizeCloudinaryUrl(images[activeIndex], 1920)} 
               alt="Enlarged view"
               onContextMenu={(e) => e.preventDefault()}
               draggable={false}
-              className="max-w-full max-h-full object-contain shadow-2xl transition-all duration-300 ease-out pointer-events-auto select-none"
+              decoding="async"
+              className="max-w-full max-h-full object-contain shadow-2xl pointer-events-auto select-none"
               onClick={(e) => e.stopPropagation()}
               onPointerDown={(e) => e.stopPropagation()}
             />
@@ -152,10 +154,12 @@ export default function ProjectClientView({
         {/* Full Clickable Image */}
         {mainImg ? (
           <img
-            src={mainImg}
+            src={optimizeCloudinaryUrl(mainImg, 1200)}
             alt={project.title}
             onContextMenu={(e) => e.preventDefault()}
             draggable={false}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-[1.03] select-none"
           />
         ) : (
@@ -238,10 +242,11 @@ export default function ProjectClientView({
                 className="block overflow-hidden bg-muted group cursor-zoom-in aspect-square"
               >
                 <img
-                  src={img}
+                  src={optimizeCloudinaryUrl(img, 480)}
                   alt={`Project detail ${idx + 1}`}
                   onContextMenu={(e) => e.preventDefault()}
                   draggable={false}
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-[1.03] select-none"
                   loading="lazy"
                 />

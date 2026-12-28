@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 interface AboutSectionProps {
   aboutTitle: string | undefined;
@@ -36,7 +37,6 @@ export default function AboutSection({
   });
 
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
-  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1.12, 1.02]);
 
   // Viewport trigger for card animations
   // amount: 0.2 means trigger when 20% of the element is visible
@@ -72,23 +72,27 @@ export default function AboutSection({
 
   if (!aboutTitle && !aboutText && !wallpaperUrl2) return null;
 
+  const optimizedWallpaper = optimizeCloudinaryUrl(wallpaperUrl2, 1920);
+
   return (
     <section
       ref={containerRef}
       className={`relative w-full ${wallpaperUrl2 ? 'min-h-[100svh]' : 'min-h-[50svh] bg-background'} snap-start snap-always flex flex-col items-center justify-center p-8 pt-24 overflow-hidden`}
     >
       {/* Infinite Slow Parallax/Zoom Background */}
-      {wallpaperUrl2 && (
+      {optimizedWallpaper && (
         <motion.div
-          className="absolute inset-0 z-0 origin-center"
+          className="absolute inset-0 z-0 origin-center will-change-transform transform-gpu"
           initial={{ scale: 1 }}
           animate={isInView ? { scale: 1.05 } : { scale: 1 }}
           transition={{ duration: 10, ease: "linear" }}
         >
           <motion.img 
-            src={wallpaperUrl2} 
+            src={optimizedWallpaper} 
             alt="About Wallpaper" 
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none" 
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none will-change-transform transform-gpu" 
             style={{ y: backgroundY }}
           />
         </motion.div>
@@ -105,7 +109,7 @@ export default function AboutSection({
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           className={`relative z-10 max-w-4xl w-[90%] md:w-auto text-center flex flex-col items-center justify-center gap-4 md:gap-8 ${wallpaperUrl2
-            ? 'bg-white/5 p-8 md:p-12 rounded-2xl border border-white/20 shadow-[0_0_50px_rgba(255,255,255,0.05)] backdrop-blur-xl text-white'
+            ? 'bg-black/30 p-8 md:p-12 rounded-2xl border border-white/20 shadow-[0_0_50px_rgba(255,255,255,0.05)] backdrop-blur-md text-white'
             : ''
             }`}
         >

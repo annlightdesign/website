@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import ScrollIndicator from '@/components/ScrollIndicator';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 interface HomeHeroProps {
   title: string | undefined;
@@ -13,14 +14,17 @@ interface HomeHeroProps {
 
 export default function HomeHero({ title, subtitle, wallpaperUrl, locale, assistantFontClassName }: HomeHeroProps) {
   const easeCinematic = [0.22, 1, 0.36, 1] as const;
+  const optimizedWallpaper = optimizeCloudinaryUrl(wallpaperUrl, 1920);
 
   return (
     <section className="relative w-full h-[100svh] snap-start snap-always flex flex-col items-center justify-center p-4 md:p-24 overflow-hidden bg-background">
-      {wallpaperUrl && (
+      {optimizedWallpaper && (
         <motion.img 
-          src={wallpaperUrl} 
+          src={optimizedWallpaper} 
           alt="Hero Wallpaper" 
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 will-change-transform transform-gpu"
           initial={{ scale: 1 }}
           animate={{ scale: 1.03 }}
           transition={{ duration: 6, ease: "easeOut" }}

@@ -3,6 +3,7 @@ import { MapPin, Phone, Clock } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import SchemaOrg from '@/components/SchemaOrg';
 import { SITE_URL, getPageAlternates } from '@/lib/seo';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -79,11 +80,12 @@ export default async function ContactPage() {
       {wallpaperUrl && (
         <>
           <img 
-            src={wallpaperUrl} 
+            src={optimizeCloudinaryUrl(wallpaperUrl, 1600, 'e_blur:500')} 
             alt="Contact Background" 
-            className="fixed inset-0 w-full h-full object-cover pointer-events-none z-[0]" 
+            decoding="async"
+            className="fixed inset-0 w-full h-full object-cover scale-105 pointer-events-none z-[0]"
           />
-          <div className="fixed inset-0 z-[0] bg-background/60 backdrop-blur-md pointer-events-none" />
+          <div className="fixed inset-0 z-[0] bg-background/65 pointer-events-none" />
         </>
       )}
       <main className={`relative z-10 w-full min-h-screen ${wallpaperUrl ? 'bg-transparent' : 'bg-background'}`}>

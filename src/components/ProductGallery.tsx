@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 interface ProductGalleryProps {
   images: string[];
@@ -96,9 +97,10 @@ export default function ProductGallery({ images, title, locale }: ProductGallery
             className="absolute inset-0 p-0 md:p-12 flex items-center justify-center pointer-events-none z-[10]"
           >
             <img 
-              src={images[selectedIndex]} 
+              src={optimizeCloudinaryUrl(images[selectedIndex], 1920)} 
               alt={`${title} Preview`} 
-              className="max-w-full max-h-full object-contain shadow-2xl transition-all duration-300 ease-out pointer-events-auto"
+              decoding="async"
+              className="max-w-full max-h-full object-contain shadow-2xl pointer-events-auto"
               onClick={(e) => e.stopPropagation()}
             />
           </motion.div>
@@ -158,8 +160,10 @@ export default function ProductGallery({ images, title, locale }: ProductGallery
           onClick={() => openLightbox(0)}
         >
           <img 
-            src={images[0]} 
+            src={optimizeCloudinaryUrl(images[0], 1000)} 
             alt={title} 
+            fetchPriority="high"
+            decoding="async"
             className="object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-105" 
           />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
@@ -177,8 +181,10 @@ export default function ProductGallery({ images, title, locale }: ProductGallery
                 onClick={() => openLightbox(idx + 1)}
               >
                 <img 
-                  src={img} 
+                  src={optimizeCloudinaryUrl(img, 360)} 
                   alt={`Detail ${idx + 2}`} 
+                  loading="lazy"
+                  decoding="async"
                   className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-110" 
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">

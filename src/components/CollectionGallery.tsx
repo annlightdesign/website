@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Link } from "@/i18n/routing";
 import { generateSlug } from '@/lib/slugs';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 interface Category {
   id: number;
@@ -71,13 +72,15 @@ function GridBlock({ col, locale, viewText, getImageUrl, getSubTitle, parentSlug
   const colSlug = generateSlug(col.name);
 
   return (
-    <Link href={`/catalog/${parentSlug}/${colSlug}`} prefetch={false} className="group relative block w-full h-[50vh] md:h-[70vh] overflow-hidden active:scale-[0.98] active:opacity-90 transition-all duration-700 ease-[0.22,1,0.36,1]">
+    <Link href={`/catalog/${parentSlug}/${colSlug}`} prefetch={false} className="group relative block w-full h-[50vh] md:h-[70vh] overflow-hidden active:scale-[0.98] active:opacity-90 transition-[transform,opacity] duration-700 ease-[0.22,1,0.36,1]">
       <div className="absolute inset-0 bg-neutral-200 dark:bg-neutral-900 z-0">
         {imageUrl && (
           <motion.img 
-            src={imageUrl} 
+            src={optimizeCloudinaryUrl(imageUrl, 1200)} 
             alt={name} 
-            className="w-full h-full object-cover transition-transform duration-[1.5s] ease-[0.22,1,0.36,1] group-hover:scale-[1.04]"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover transition-transform duration-[1.5s] ease-[0.22,1,0.36,1] group-hover:scale-[1.04] will-change-transform"
           />
         )}
       </div>
@@ -87,12 +90,12 @@ function GridBlock({ col, locale, viewText, getImageUrl, getSubTitle, parentSlug
         <h2 className="text-2xl md:text-4xl lg:text-5xl text-white mb-3 uppercase tracking-[0.2em] leading-none text-center font-normal">
           {name}
         </h2>
-        <p className="text-white/80 text-[10px] md:text-xs uppercase tracking-[0.2em] font-light mb-8 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700">
+        <p className="text-white/80 text-[10px] md:text-xs uppercase tracking-[0.2em] font-light mb-8 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-[transform,opacity] duration-700">
           {getSubTitle(col)}
         </p>
         
         {/* Fog/Glass Label */}
-        <div className="opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-100 backdrop-blur-md bg-white/10 border border-white/20 rounded-full px-6 py-2">
+        <div className="opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-[transform,opacity] duration-700 delay-100 backdrop-blur-md bg-white/10 border border-white/20 rounded-full px-6 py-2">
           <span className="text-white text-[10px] uppercase tracking-widest font-light">
             {viewText}
           </span>

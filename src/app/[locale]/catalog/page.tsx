@@ -6,6 +6,7 @@ import { translateCategory } from '@/lib/dictionaries';
 import CinematicCategory from '@/components/CinematicCategory';
 import { generateSlug } from '@/lib/slugs';
 import { getPageAlternates } from '@/lib/seo';
+import { optimizeCloudinaryUrl } from '@/lib/images';
 
 
 const assistantFont = Assistant({ subsets: ['hebrew', 'latin'] });
@@ -103,14 +104,16 @@ export default async function CatalogPage(props: {
                     key={cat.id} 
                     href={`/catalog/${catSlug}`} 
                     prefetch={false}
-                    className="group flex flex-col items-center active:scale-[0.97] active:opacity-80 transition-all duration-500 ease-out"
+                    className="group flex flex-col items-center active:scale-[0.97] active:opacity-80 transition-[transform,opacity] duration-500 ease-out"
                   >
                     {/* Floating Image Container */}
                     <div className="w-full aspect-[4/5] relative flex items-center justify-center mb-10 overflow-hidden bg-neutral-100/5 dark:bg-neutral-900/50 rounded-sm">
                       {imgUrl ? (
                         <img
-                          src={imgUrl}
+                          src={optimizeCloudinaryUrl(imgUrl, 800)}
                           alt={locale === 'he' && cat.nameHe ? cat.nameHe : translateCategory(cat.name, locale)}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover transition-transform duration-[1.5s] ease-[0.22,1,0.36,1] group-hover:scale-[1.04]"
                         />
                       ) : (
