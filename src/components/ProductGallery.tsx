@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { optimizeCloudinaryUrl } from '@/lib/images';
+import ProgressiveLightboxImage from '@/components/ProgressiveLightboxImage';
 
 interface ProductGalleryProps {
   images: string[];
@@ -77,6 +78,18 @@ export default function ProductGallery({ images, title, locale }: ProductGallery
     setMounted(true);
   }, []);
 
+  // Preload adjacent (left + right, wrapping) images at 1920px for instant Next/Prev switching
+  useEffect(() => {
+    if (selectedIndex === null || images.length < 2) return;
+    const prevIdx = (selectedIndex - 1 + images.length) % images.length;
+    const nextIdx = (selectedIndex + 1) % images.length;
+    [prevIdx, nextIdx].forEach((i) => {
+      const preload = new window.Image();
+      preload.decoding = 'async';
+      preload.src = optimizeCloudinaryUrl(images[i], 1920);
+    });
+  }, [selectedIndex, images]);
+
   const lightboxContent = mounted ? createPortal(
     <AnimatePresence>
       {selectedIndex !== null && (
@@ -96,10 +109,9 @@ export default function ProductGallery({ images, title, locale }: ProductGallery
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="absolute inset-0 p-0 md:p-12 flex items-center justify-center pointer-events-none z-[10]"
           >
-            <img 
-              src={optimizeCloudinaryUrl(images[selectedIndex], 3840)} 
+            <ProgressiveLightboxImage 
+              src={images[selectedIndex]} 
               alt={`${title} Preview`} 
-              decoding="async"
               className="max-w-full max-h-full object-contain shadow-2xl pointer-events-auto"
               onClick={(e) => e.stopPropagation()}
             />

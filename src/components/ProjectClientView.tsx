@@ -7,6 +7,7 @@ import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { generateSlug } from '@/lib/slugs';
 import { optimizeCloudinaryUrl } from '@/lib/images';
+import ProgressiveLightboxImage from '@/components/ProgressiveLightboxImage';
 
 export default function ProjectClientView({
   project,
@@ -50,6 +51,19 @@ export default function ProjectClientView({
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Preload adjacent (left + right) images at 1920px for instant Next/Prev switching
+  useEffect(() => {
+    if (activeIndex === null || !images || images.length < 2) return;
+    const neighbors = [activeIndex - 1, activeIndex + 1].filter(
+      (i) => i >= 0 && i < images.length
+    );
+    neighbors.forEach((i) => {
+      const preload = new window.Image();
+      preload.decoding = 'async';
+      preload.src = optimizeCloudinaryUrl(images[i], 1920);
+    });
+  }, [activeIndex, images]);
 
   const lightboxContent = mounted ? createPortal(
     <AnimatePresence>
@@ -101,12 +115,11 @@ export default function ProjectClientView({
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="absolute inset-0 p-4 md:p-12 flex items-center justify-center pointer-events-none"
           >
-            <img 
-              src={optimizeCloudinaryUrl(images[activeIndex], 3840)} 
+            <ProgressiveLightboxImage 
+              src={images[activeIndex]} 
               alt="Enlarged view"
               onContextMenu={(e) => e.preventDefault()}
               draggable={false}
-              decoding="async"
               className="max-w-full max-h-full object-contain shadow-2xl pointer-events-auto select-none"
               onClick={(e) => e.stopPropagation()}
               onPointerDown={(e) => e.stopPropagation()}
