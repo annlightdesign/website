@@ -25,26 +25,35 @@ export default function ProgressiveLightboxImage({
   const hdSrc = optimizeCloudinaryUrl(src, 1920);
   const uhdSrc = optimizeCloudinaryUrl(src, 3840);
 
-  const [displaySrc, setDisplaySrc] = useState(hdSrc);
+  const [uhdReadySrc, setUhdReadySrc] = useState<string | null>(null);
 
   useEffect(() => {
-    setDisplaySrc(hdSrc);
+    setUhdReadySrc(null);
 
     if (!uhdSrc || uhdSrc === hdSrc) return;
 
     let cancelled = false;
     let img: HTMLImageElement | null = null;
 
-    // Wait 200ms before requesting 4K so rapid Next/Prev clicks don't waste bandwidth
+    // Wait 200ms before fetching 4K so rapid Next/Prev clicks don't waste bandwidth
     const timer = window.setTimeout(() => {
       img = new window.Image();
-      img.decoding = 'async';
-      img.onload = () => {
+      img.src = uhdSrc;
+
+      const reveal = () => {
         if (!cancelled) {
-          setDisplaySrc(uhdSrc);
+          setUhdReadySrc(uhdSrc);
         }
       };
-      img.src = uhdSrc;
+
+      // Decode the 4K bitmap completely in memory before rendering it (prevents black flash)
+      if (typeof img.decode === 'function') {
+        img.decode().then(reveal).catch(() => {
+          if (img && img.complete && img.naturalWidth > 0) reveal();
+        });
+      } else {
+        img.onload = reveal;
+      }
     }, 200);
 
     return () => {
@@ -56,16 +65,34 @@ export default function ProgressiveLightboxImage({
     };
   }, [hdSrc, uhdSrc]);
 
+  const showUhd = uhdReadySrc === uhdSrc;
+
   return (
-    <img
-      src={displaySrc}
-      alt={alt}
-      draggable={draggable}
-      onContextMenu={onContextMenu}
-      onClick={onClick}
-      onPointerDown={onPointerDown}
-      decoding="async"
-      className={className}
-    />
+    <div className="relative w-full h-full flex items-center justify-center pointer-events-none">
+      {/* Base 1920px Full HD image stays visible underneath — never cleared */}
+      <img
+        src={hdSrc}
+        alt={alt}
+        draggable={draggable}
+        onContextMenu={onContextMenu}
+        onClick={onClick}
+        onPointerDown={onPointerDown}
+        decoding="sync"
+        className={className}
+      />
+      {/* Decoded 4K layer sits directly on top with zero flash */}
+      {showUhd && (
+        <img
+          src={uhdSrc}
+          alt={alt}
+          draggable={draggable}
+          onContextMenu={onContextMenu}
+          onClick={onClick}
+          onPointerDown={onPointerDown}
+          decoding="sync"
+          className={`absolute ${className}`}
+        />
+      )}
+    </div>
   );
 }
