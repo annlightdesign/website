@@ -6,7 +6,7 @@ import { Link } from '@/i18n/routing';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { generateSlug } from '@/lib/slugs';
-import { optimizeCloudinaryUrl } from '@/lib/images';
+import { optimizeCloudinaryUrl, optimizeCloudinaryThumbnail } from '@/lib/images';
 import ProgressiveLightboxImage from '@/components/ProgressiveLightboxImage';
 
 export default function ProjectClientView({
@@ -255,7 +255,7 @@ export default function ProjectClientView({
                 className="block overflow-hidden bg-muted group cursor-zoom-in aspect-square"
               >
                 <img
-                  src={optimizeCloudinaryUrl(img, 480)}
+                  src={optimizeCloudinaryThumbnail(img, 450)}
                   alt={`Project detail ${idx + 1}`}
                   onContextMenu={(e) => e.preventDefault()}
                   draggable={false}

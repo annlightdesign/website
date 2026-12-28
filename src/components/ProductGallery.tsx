@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
-import { optimizeCloudinaryUrl } from '@/lib/images';
+import { optimizeCloudinaryUrl, optimizeCloudinaryThumbnail } from '@/lib/images';
 import ProgressiveLightboxImage from '@/components/ProgressiveLightboxImage';
 
 interface ProductGalleryProps {
@@ -193,7 +193,7 @@ export default function ProductGallery({ images, title, locale }: ProductGallery
                 onClick={() => openLightbox(idx + 1)}
               >
                 <img 
-                  src={optimizeCloudinaryUrl(img, 360)} 
+                  src={optimizeCloudinaryThumbnail(img, 400)} 
                   alt={`Detail ${idx + 2}`} 
                   loading="lazy"
                   decoding="async"
