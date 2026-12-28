@@ -102,7 +102,7 @@ export default function ProjectClientView({
             className="absolute inset-0 p-4 md:p-12 flex items-center justify-center pointer-events-none"
           >
             <img 
-              src={optimizeCloudinaryUrl(images[activeIndex], 1920)} 
+              src={optimizeCloudinaryUrl(images[activeIndex], 3840)} 
               alt="Enlarged view"
               onContextMenu={(e) => e.preventDefault()}
               draggable={false}

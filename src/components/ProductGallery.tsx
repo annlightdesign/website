@@ -97,7 +97,7 @@ export default function ProductGallery({ images, title, locale }: ProductGallery
             className="absolute inset-0 p-0 md:p-12 flex items-center justify-center pointer-events-none z-[10]"
           >
             <img 
-              src={optimizeCloudinaryUrl(images[selectedIndex], 1920)} 
+              src={optimizeCloudinaryUrl(images[selectedIndex], 3840)} 
               alt={`${title} Preview`} 
               decoding="async"
               className="max-w-full max-h-full object-contain shadow-2xl pointer-events-auto"
